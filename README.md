@@ -54,6 +54,15 @@ Set `tb_top_delivery_car` as the simulation top and choose **Run All**. It cover
 - Distance is estimated from driving time, so battery level, load and floor surface affect accuracy.
 - Wheel encoders would be a natural improvement.
 
-- [Name 2]
+- 
+## Team
+- [Baraa Ossama]
+- [Abdullah fathy]
+- [eyad loay]
+- [Abdelrahman osama]
+- [alei wael]
+- [saif]
+- [hussien ismael]
 
-Built for [course] at [university].
+Built for [Digital System Design] at [German University in Cairo (GUC) ].
+
