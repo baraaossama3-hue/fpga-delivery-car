@@ -1,2 +1,59 @@
-# fpga-delivery-car
-Automated delivery car in VHDL on a Basys 3 FPGA, with an 11-state FSM, ultrasonic obstacle detection and a servo lid.
+# FPGA Automated Delivery Car
+
+A car controlled entirely by digital logic in VHDL on a Digilent Basys 3 FPGA. It carries a parcel 0.25, 0.50 or 1.00 m in a straight line, then reverses back to its starting point.
+
+![Delivery car](media/car.jpg)
+
+## Features
+- 11-state Moore finite state machine
+- Three selectable distances
+- Pauses for obstacles within 30 cm, then finishes the remaining distance
+- Opens the lid when a hand is detected at the destination
+- Arrival and obstacle buzzer alarms
+- Current state and sensor status shown on the LEDs
+
+## Hardware
+- Digilent Basys 3 (Artix-7)
+- L298N motor driver and 4 DC motors
+- 3 HC-SR04 ultrasonic sensors (front, rear, box)
+- Lid servo and active buzzer
+
+> The HC-SR04 echo output is 5 V. Use a voltage divider before connecting it to the 3.3 V FPGA pins.
+
+## How to use
+1. Turn on **one** switch: SW0 = 0.25 m, SW1 = 0.50 m, SW2 = 1.00 m.
+2. Press **BTNU** to start.
+3. When the arrival buzzer stops, hold a hand over the box to open the lid.
+4. Press **BTND** to send the car home.
+
+**BTNC** resets the system. It does not drive the car home.
+
+## Modules
+| File | Purpose |
+|---|---|
+| `top_delivery_car` | Connects all modules to the board pins |
+| `delivery_fsm` | Controls the trip |
+| `motor_driver` | Motor PWM and direction |
+| `Servo_Control` | Lid servo pulses |
+| `sensor_buzzer_top` | Groups the sensors and buzzer |
+| `trig_scheduler` | Triggers the sensors in turn |
+| `echo_meter` | Measures echoes and confirms detections |
+| `buzzer_ctrl` | Arrival and obstacle alarms |
+| `btn_debounce` | Cleans the button signals |
+
+## Build in Vivado
+1. Create an RTL project for the Basys 3 (`xc7a35tcpg236-1`).
+2. Add `src/` as design sources, `sim/` as simulation sources and `constraints/` as constraints.
+3. Set `top_delivery_car` as the top module.
+4. Generate the bitstream and program the board.
+
+## Simulation
+Set `tb_top_delivery_car` as the simulation top and choose **Run All**. It covers several seconds of real operation, so it can take a long time. The testbench ends on purpose with `severity failure` after printing "ALL TESTS PASSED SUCCESSFULLY!".
+
+## Limitations
+- Distance is estimated from driving time, so battery level, load and floor surface affect accuracy.
+- Wheel encoders would be a natural improvement.
+
+- [Name 2]
+
+Built for [course] at [university].
